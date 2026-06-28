@@ -121,6 +121,10 @@ h1 {
   min-height: 0;
 }
 
+.workspace > * {
+  min-width: 0;
+}
+
 .input-pane,
 .analysis-pane,
 .report-pane {
@@ -374,6 +378,12 @@ textarea:focus {
   align-items: start;
 }
 
+.main-grid > *,
+.claims-column,
+.evidence-column {
+  min-width: 0;
+}
+
 .claim-list {
   display: grid;
   gap: 10px;
@@ -475,6 +485,8 @@ textarea:focus {
   border-radius: 8px;
   background: #ffffff;
   padding: 18px;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .assessment-header {
@@ -645,9 +657,10 @@ h2 {
 
 .evidence-columns {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
   align-items: start;
+  min-width: 0;
 }
 
 .evidence-group {
@@ -679,6 +692,7 @@ h2 {
 .evidence-list {
   display: grid;
   gap: 12px;
+  min-width: 0;
 }
 
 .evidence-empty {
@@ -691,6 +705,7 @@ h2 {
   padding: 14px;
   text-align: center;
   font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 .evidence-card {
@@ -698,6 +713,10 @@ h2 {
   border-radius: 8px;
   padding: 14px;
   background: #ffffff;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .evidence-card.support {
@@ -722,10 +741,16 @@ h2 {
 
 .evidence-topline {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
   color: #667571;
   font-size: 12px;
+}
+
+.evidence-topline small {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .evidence-topline span {
@@ -737,6 +762,8 @@ h3 {
   color: #1d2825;
   font-size: 16px;
   line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .evidence-card p {
@@ -744,6 +771,8 @@ h3 {
   color: #495955;
   font-size: 14px;
   line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .score-row {
@@ -751,6 +780,7 @@ h3 {
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   margin-top: 12px;
+  min-width: 0;
 }
 
 .score {
@@ -758,6 +788,7 @@ h3 {
   gap: 4px;
   color: #64736f;
   font-size: 12px;
+  min-width: 0;
 }
 
 .quality-summary {
@@ -768,6 +799,8 @@ h3 {
   font-size: 13px;
   font-weight: 700;
   line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .quality-reasons {
@@ -778,6 +811,8 @@ h3 {
   color: #5d6b67;
   font-size: 12px;
   line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 meter {
@@ -792,6 +827,9 @@ meter {
   font-weight: 700;
   text-decoration: none;
   font-size: 13px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .markdown-report {
@@ -874,6 +912,12 @@ meter {
     min-height: auto;
     border-left: 0;
     border-top: 1px solid #dbe3df;
+  }
+}
+
+@media (max-width: 1450px) {
+  .evidence-columns {
+    grid-template-columns: 1fr;
   }
 }
 
